@@ -123,14 +123,14 @@ const ProblemIdPage = ({ params }) => {
         expected_outputs,
         problem.id
       );
-
+console.log("from problem page",res);
       setExecutionResponse(res);
       if (res.success) {
-        toast.success(res.message);
+        toast.success(res.submission.status);
       }
     } catch (error) {
       console.error("Error running code:", error);
-      toast.error(error.message);
+      toast.error(error.status);
     } finally {
       setIsRunning(false);
     }
